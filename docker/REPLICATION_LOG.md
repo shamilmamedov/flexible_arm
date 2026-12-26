@@ -189,7 +189,8 @@ draws of NumPy are the same with `kpi.seed` 0 and 1. DAgger and BC are loaded wi
 each `load`, two episodes of SAC with seed 0 have the same goals as before, and with seed 1 other goals (also SAC+SF). `model.set_random_seed(SEED)` also restores the draws.
 Goals compared with a tolerance of 1e-6 m: 55 of the 100 SAC goals (seed 0) are also in the authors' `sac.pkl`, 49 in their `sac_sf.pkl`, 69 in at least one of
 their near-wall files. The median distance over the other 45, 51 and 31 goals is 18.2, 21.3 and 20.6 cm (all: 20.7; authors: 20.6).
-The random generator also makes the measurement noise, so the tasks change after an episode that ends early, and the policies have mostly different tasks, here and in the authors' files.
+The random generator also makes the measurement noise, so the tasks change after an episode that ends early. In the authors' files, the near-wall policies share at most 22 of 100 tasks. With random goals, the NMPC and
+DAgger share at most one task with any other policy, while SAC, PPO, BC, GAIL, AIRL and Density share 24 to 100 with each other.
 
 **Sampled or mean action.** `rollout.rollout` of `imitation` has `deterministic_policy=False` by default, so `test_kpi.py` samples the action from the
 Gaussian policy. The standard deviations of the DAgger policy are 6.80, 0.63 and 0.34 Nm (torque limits 20, 10, 10 Nm). The authors' rollouts were made in this way: the
